@@ -119,7 +119,6 @@
 
         html {
             scroll-behavior: smooth;
-            cursor: none;
         }
 
         body {
@@ -127,7 +126,6 @@
             background: var(--bg);
             color: var(--text);
             overflow-x: hidden;
-            cursor: none;
             transition: background .35s, color .35s;
         }
 
@@ -149,18 +147,41 @@
             border-radius: 99px;
         }
 
-        /* Cursor */
+        /* Premium Animated Cursor */
+        @media (pointer: fine) {
+
+            body,
+            a,
+            button,
+            input,
+            textarea,
+            .project-card,
+            .skill-group-card,
+            .intern-card,
+            .edu-card,
+            .cert-card {
+                cursor: none !important;
+            }
+
+            #c-glow,
+            #c-dot {
+                display: block !important;
+            }
+        }
+
         #c-glow {
             position: fixed;
-            width: 300px;
-            height: 300px;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--accent);
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 1, 79, .15) 0%, transparent 70%);
             pointer-events: none;
             top: 0;
             left: 0;
             will-change: transform;
             z-index: 9998;
+            transition: width .25s ease-out, height .25s ease-out, background .25s ease-out, border-color .25s ease-out;
+            display: none;
         }
 
         #c-dot {
@@ -174,12 +195,19 @@
             left: 0;
             will-change: transform;
             z-index: 9999;
-            transition: width .25s, height .25s, background .25s;
+            display: none;
+        }
+
+        body.cur-hover #c-glow {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 1, 79, 0.1);
+            border-width: 1px;
+            border-color: rgba(255, 1, 79, 0.3);
         }
 
         body.cur-hover #c-dot {
-            width: 16px;
-            height: 16px;
+            transform: scale(1.5);
             background: #fff;
         }
 
@@ -1256,29 +1284,121 @@
         }
 
         @media(max-width:991.98px) {
+            .navbar-brand {
+                font-size: 1.05rem;
+            }
+
             .hero-img-frame {
-                width: 300px;
-                height: 380px;
+                width: 320px;
+                height: 400px;
+                margin-top: 20px;
             }
 
             .contact-form-wrap {
-                padding: 28px 22px;
-                margin-top: 24px;
+                padding: 30px 24px;
+                margin-top: 30px;
             }
         }
 
         @media(max-width:767.98px) {
             section {
-                padding: 64px 0;
+                padding: 70px 0;
             }
 
-            .hero-img-frame {
-                width: 240px;
-                height: 300px;
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .navbar-collapse {
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                margin-top: 15px;
+                padding: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+            }
+
+            body.light .navbar-collapse {
+                background: #fff;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+            }
+
+            .navbar-nav {
+                margin-bottom: 20px;
+            }
+
+            .nav-link {
+                padding: 10px 15px !important;
+                border-radius: 8px;
+                font-size: .95rem;
+            }
+
+            .btn-hire,
+            .btn-cv,
+            #themeToggle {
+                margin: 5px 0;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-hire {
+                border-radius: 8px !important;
+            }
+
+            .navbar-toggler {
+                padding: 6px;
+                border-radius: 8px;
+                background: var(--border);
+            }
+
+            .navbar-toggler i {
+                color: var(--text) !important;
+            }
+
+            .hero-name {
+                font-size: clamp(2rem, 10vw, 2.8rem);
+                letter-spacing: -1px;
+            }
+
+            #hero {
+                padding: 30px 0 60px;
+                min-height: auto;
+                text-align: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-bio {
+                margin-inline: auto;
+                text-align: center;
+                font-size: .92rem;
             }
 
             .hero-bottom {
-                gap: 22px;
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero-socials,
+            .skill-badges {
+                justify-content: center;
+            }
+
+            .hero-actions .btn,
+            .hero-actions .btn-hero-dl {
+                width: 100%;
+                border-radius: 10px !important;
+            }
+
+            .hero-img-frame {
+                width: 280px;
+                height: 350px;
+                margin-top: 40px;
+                margin-inline: auto;
             }
 
             .cs-timeline {
@@ -1287,6 +1407,26 @@
 
             .cs-dot {
                 left: -27px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero-name {
+                font-size: 2.2rem;
+            }
+
+            .sec-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-tag {
+                font-size: .68rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-img-frame {
+                width: 250px;
+                height: 320px;
             }
         }
     </style>
@@ -1305,7 +1445,7 @@
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
                 aria-label="Toggle navigation">
-                <i class="bi bi-list text-white fs-4"></i>
+                <i class="bi bi-list fs-4"></i>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="nav">
                 <ul class="navbar-nav gap-1 align-items-md-center me-3">
@@ -1340,12 +1480,26 @@
                         a <span class="typed-text" id="typed"></span><span
                             style="color:var(--accent);animation:blink .7s step-end infinite;">|</span>
                     </div>
+
                     <div class="hero-actions reveal" style="transition-delay:210ms">
                         <a href="#projects" class="btn btn-hire" style="border-radius:50px;padding:12px 30px;">View
                             Projects <i class="bi bi-arrow-right ms-1"></i></a>
                         <a href="resume.pdf" download="Hari_Prasath_V_Resume.pdf" class="btn-hero-dl"><i
                                 class="bi bi-file-earmark-arrow-down"></i> Download Resume</a>
                     </div>
+
+                    <!-- Mobile Profile Image (Visible only on < lg, above bio) -->
+                    <div class="d-lg-none reveal" style="transition-delay:220ms; margin-bottom: 30px;">
+                        <div class="hero-image-wrap">
+                            <div class="accent-ring"></div>
+                            <div class="accent-ring-2"></div>
+                            <div class="hero-img-frame">
+                                <img src="profile.jpg" alt="Hari Prasath V — Full Stack Developer"
+                                    style="object-position:top center;">
+                            </div>
+                        </div>
+                    </div>
+
                     <p class="hero-bio reveal" style="transition-delay:230ms">
                         I want to work as a Full Stack Developer where I can use my skills in front-end and back-end
                         development to create scalable and user-friendly web applications, while continuously learning
@@ -1375,7 +1529,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-5 reveal" style="transition-delay:180ms">
+                <!-- Desktop Profile Image (Visible only on >= lg) -->
+                <div class="col-lg-5 reveal d-none d-lg-block" style="transition-delay:180ms">
                     <div class="hero-image-wrap">
                         <div class="accent-ring"></div>
                         <div class="accent-ring-2"></div>
@@ -1675,7 +1830,7 @@
                             <div class="lbl">Internships</div>
                         </div>
                         <div class="stat-chip">
-                            <div class="val">4</div>
+                            <div class="val">6</div>
                             <div class="lbl">Certifications</div>
                         </div>
 
@@ -1697,7 +1852,27 @@
             </div>
             <div class="d-flex flex-column gap-3">
                 <div class="cert-card reveal">
-                    <div class="cert-icon"><i class="bi bi-patch-check-fill"></i></div>
+                    <div class="cert-icon"><i class="bi bi-stars" style="color:#7c3aed;"></i></div>
+                    <div>
+                        <div class="cert-title">Anthropic: Claude Mastery Suite</div>
+                        <div class="cert-org">Anthropic / Claude.ai</div>
+                        <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>March 2026</div>
+                        <div style="font-size: .8rem; color: var(--text-muted); margin-top: 5px;">
+                            (Includes: Claude Code in Action, Claude 101, Claude API, Model Context Protocol, AI Fluency
+                            Framework, Educators Guide, and Claude with Amazon Bedrock)
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon"><i class="bi bi-patch-check-fill" style="color:#0ea5e9;"></i></div>
+                    <div>
+                        <div class="cert-title">Java Mastery: Beginner's Guide and Full-Stack AI Projects</div>
+                        <div class="cert-org">Udemy</div>
+                        <div class="cert-date"><i class="bi bi-calendar3 me-1"></i>February 2026</div>
+                    </div>
+                </div>
+                <div class="cert-card reveal">
+                    <div class="cert-icon"><i class="bi bi-patch-check-fill" style="color:#0ea5e9;"></i></div>
                     <div>
                         <div class="cert-title">Certified — Full Stack Web Development</div>
                         <div class="cert-org">Grow Technologies, Salem</div>
@@ -1705,7 +1880,7 @@
                     </div>
                 </div>
                 <div class="cert-card reveal" style="transition-delay:60ms">
-                    <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+                    <div class="cert-icon"><i class="bi bi-award-fill" style="color:#fbbf24;"></i></div>
                     <div>
                         <div class="cert-title">NPTEL — Introduction to Internet of Things (Elite)</div>
                         <div class="cert-org">NPTEL · IIT Kharagpur</div>
@@ -1713,7 +1888,7 @@
                     </div>
                 </div>
                 <div class="cert-card reveal" style="transition-delay:120ms">
-                    <div class="cert-icon"><i class="bi bi-award-fill"></i></div>
+                    <div class="cert-icon"><i class="bi bi-award-fill" style="color:#fbbf24;"></i></div>
                     <div>
                         <div class="cert-title">NPTEL — Introduction to Industry 4.0</div>
                         <div class="cert-org">NPTEL · IIT Kharagpur</div>
@@ -1721,7 +1896,7 @@
                     </div>
                 </div>
                 <div class="cert-card reveal" style="transition-delay:180ms">
-                    <div class="cert-icon"><i class="bi bi-google"></i></div>
+                    <div class="cert-icon"><i class="bi bi-google" style="color:#4285F4;"></i></div>
                     <div>
                         <div class="cert-title">Google AI-ML Virtual Internship</div>
                         <div class="cert-org">EduSkills Foundation · Google</div>
@@ -1766,36 +1941,55 @@
                 <div class="col-lg-8">
                     <div class="contact-form-wrap">
                         <form id="contactForm" novalidate>
+                            <!-- Web3Forms Access Key -->
+                            <input type="hidden" name="access_key" value="36669f28-a9df-49f1-aa18-15aa77716dfb">
+                            <input type="hidden" name="from_name" value="Hari Prasath Portfolio">
+                            <!-- Honeypot spam protection -->
+                            <input type="checkbox" name="botcheck" style="display:none;">
                             <div id="formFields">
                                 <div class="row g-3 mb-3">
                                     <div class="col-md-6">
                                         <label class="f-label" for="fname">Full Name</label>
-                                        <input type="text" id="fname" class="f-input" placeholder="Your name" required>
+                                        <input type="text" id="fname" name="name" class="f-input"
+                                            placeholder="Your name" required>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="f-label" for="femail">Email Address</label>
-                                        <input type="email" id="femail" class="f-input" placeholder="your@email.com"
-                                            required>
+                                        <input type="email" id="femail" name="email" class="f-input"
+                                            placeholder="your@email.com" required>
                                     </div>
                                 </div>
                                 <div class="mb-3">
                                     <label class="f-label" for="fsubject">Subject</label>
-                                    <input type="text" id="fsubject" class="f-input"
+                                    <input type="text" id="fsubject" name="subject" class="f-input"
                                         placeholder="e.g. Job Opportunity / Project Collab">
                                 </div>
                                 <div class="mb-4">
                                     <label class="f-label" for="fmessage">Message</label>
-                                    <textarea id="fmessage" class="f-input"
+                                    <textarea id="fmessage" name="message" class="f-input"
                                         placeholder="Tell me about the opportunity or project..." required></textarea>
                                 </div>
                                 <button type="submit" class="btn-send" id="submitBtn">Send Message <i
                                         class="bi bi-send ms-2"></i></button>
+                                <p style="text-align:center;margin-top:14px;font-size:.8rem;color:var(--text-dim);">
+                                    Or email me directly at
+                                    <a href="mailto:hariprasath2006007@gmail.com"
+                                        style="color:var(--accent);text-decoration:none;font-weight:600;">hariprasath2006007@gmail.com</a>
+                                </p>
                             </div>
                             <div id="formSuccess" style="display:none;">
                                 <div class="form-success">
                                     <i class="bi bi-check-circle me-2"></i>Thanks for reaching out! 🎉<br>
                                     <span style="font-weight:400;font-size:.84rem;">I'll get back to you within 24
                                         hours.</span>
+                                </div>
+                            </div>
+                            <div id="formError" style="display:none;">
+                                <div
+                                    style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:12px;padding:18px 22px;color:#f87171;font-weight:600;font-size:.9rem;text-align:center;">
+                                    <i class="bi bi-exclamation-circle me-2"></i>Message failed to send. Please
+                                    <a href="mailto:hariprasath2006007@gmail.com"
+                                        style="color:#f87171;font-weight:700;">email me directly</a> instead.
                                 </div>
                             </div>
                         </form>
@@ -1826,8 +2020,9 @@
                 document.body.classList.toggle('cur-hover', !!el);
             });
             (function animGlow() {
-                cx += (tx - cx) * .1; cy += (ty - cy) * .1;
-                glow.style.transform = `translate(${cx - 150}px,${cy - 150}px)`;
+                cx += (tx - cx) * .15; cy += (ty - cy) * .15;
+                const size = document.body.classList.contains('cur-hover') ? 70 : 40;
+                glow.style.transform = `translate(${cx - size / 2}px,${cy - size / 2}px)`;
                 requestAnimationFrame(animGlow);
             })();
 
@@ -1871,27 +2066,63 @@
             window.addEventListener('scroll', () => btn.classList.toggle('show', scrollY > 400), { passive: true });
             btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-            /* Contact form */
-            document.getElementById('contactForm').addEventListener('submit', function (e) {
+            /* Contact form — Web3Forms direct send */
+            document.getElementById('contactForm').addEventListener('submit', async function (e) {
                 e.preventDefault();
+                e.stopPropagation();
+
                 const sb = document.getElementById('submitBtn');
-                const name = document.getElementById('fname').value;
-                const email = document.getElementById('femail').value;
-                const subject = document.getElementById('fsubject').value || 'New Inquiry from Portfolio';
-                const message = document.getElementById('fmessage').value;
+                const formError = document.getElementById('formError');
+                formError.style.display = 'none';
+
+                // Basic client-side validation
+                const name = document.getElementById('fname').value.trim();
+                const email = document.getElementById('femail').value.trim();
+                const message = document.getElementById('fmessage').value.trim();
+                const subject = document.getElementById('fsubject').value.trim() || 'New Inquiry from Portfolio';
+
+                if (!name || !email || !message) {
+                    formError.style.display = 'block';
+                    formError.querySelector('div').innerHTML = '<i class="bi bi-exclamation-circle me-2"></i>Please fill in all required fields.';
+                    return;
+                }
 
                 sb.disabled = true;
-                sb.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Redirecting to Gmail...';
+                sb.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
 
-                const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${message}`;
-                const gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=hariprasath2006007@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body).replace(/%0A/g, '%0D%0A')}`;
+                const payload = {
+                    access_key: '36669f28-a9df-49f1-aa18-15aa77716dfb',
+                    from_name: 'Hari Prasath Portfolio',
+                    subject: subject,
+                    name: name,
+                    email: email,
+                    message: message,
+                    botcheck: false
+                };
 
-                setTimeout(() => {
-                    window.open(gmailURL, '_blank');
-                    document.getElementById('formFields').style.display = 'none';
-                    document.getElementById('formSuccess').style.display = 'block';
-                    sb.innerHTML = 'Sent via Gmail';
-                }, 1000);
+                try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        document.getElementById('formFields').style.display = 'none';
+                        document.getElementById('formSuccess').style.display = 'block';
+                    } else {
+                        formError.style.display = 'block';
+                        formError.querySelector('div').innerHTML = '<i class="bi bi-exclamation-circle me-2"></i>Oops! Something went wrong. Please try again.';
+                        sb.disabled = false;
+                        sb.innerHTML = 'Send Message <i class="bi bi-send ms-2"></i>';
+                    }
+                } catch (err) {
+                    formError.style.display = 'block';
+                    formError.querySelector('div').innerHTML = '<i class="bi bi-exclamation-circle me-2"></i>Network error. Please check your connection and try again.';
+                    sb.disabled = false;
+                    sb.innerHTML = 'Send Message <i class="bi bi-send ms-2"></i>';
+                }
             });
 
             /* Theme toggle */
